@@ -9,6 +9,9 @@ def main(VERSION):
     print(f'Screen height: {SCREEN_HEIGHT}')
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    # Clock
+    clock = pygame.time.Clock()
+    dt = 0
     while(True):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -16,6 +19,9 @@ def main(VERSION):
         log_state()
         screen.fill(color="black")
         pygame.display.flip()
+        dt = clock.tick(60) / 1000
+        #print(f'{dt}')
+
 
 if __name__ == "__main__":
     # This block is executed only when the script is run directly.
